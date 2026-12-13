@@ -223,7 +223,7 @@ private final class Renderer: @unchecked Sendable {
 
     private func draw(_ frame: Frame, fresh: Bool) {
         guard layer.drawableSize.width > 0, let commands = commandQueue.makeCommandBuffer() else { return }
-        if fresh, let event = frame.event { commands.encodeWaitForEvent(event, value: frame.value) }
+        if fresh, let event = frame.event { commands.encodeWait(event, value: frame.value) }
         let waitStart = CACurrentMediaTime()
         guard let drawable = layer.nextDrawable() else { return }
         let waited = CACurrentMediaTime() - waitStart

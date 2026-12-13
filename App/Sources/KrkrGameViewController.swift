@@ -203,7 +203,7 @@ final class KrkrGameViewController: UIViewController {
     private func sendFingers(_ touches: Set<UITouch>, phase: Int32) {
         guard let api else { return }
         for touch in touches {
-            if touch.isPointer { continue }
+            if touch.type == .indirectPointer { continue }
             let key = ObjectIdentifier(touch)
             let id: Int32
             if let known = fingerIDs[key] {
@@ -226,7 +226,7 @@ final class KrkrGameViewController: UIViewController {
             return
         }
         sendFingers(touches, phase: 0)
-        guard pointerTouch == nil, event?.allTouches?.count ?? 1 == 1, let touch = touches.first else { return }
+        guard pointerTouch == nil, (event?.allTouches?.count ?? 1) == 1, let touch = touches.first else { return }
         pointerTouch = touch
         pointerButton = Int32(SHIORIKRKR_BUTTON_LEFT)
         pointer(Int32(SHIORIKRKR_POINTER_DOWN), touch.location(in: view), button: pointerButton)
