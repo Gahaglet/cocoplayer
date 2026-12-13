@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "updated": "2026-12-13",
+  "games": [
+    {
+      "id": "nekopara-vol1",
+      "title": "NEKOPARA Vol. 1",
+      "subtitle": "La Soleil is now open",
+      "engine": "kirikiri",
+      "year": 2014,
+      "size_bytes": 1690783614,
+      "entry": "data.xp3",
+      "exe": "nekopara_vol1.exe",
+      "folder": "NEKOPARA Vol.1",
+      "download": null,
+      "sha256": null,
+      "tags": ["nekopara", "romance", "18+"],
+      "notes": "Пакетная версия: data + evimage + voice + patch + adultsonly. E-mote файлы не нужны, движок рисует спрайты сам."
+    },
+    {
+      "id": "ddlc",
+      "title": "Doki Doki Literature Club",
+      "subtitle": "vanilla 1.1.1",
+      "engine": "renpy",
+      "year": 2017,
+      "size_bytes": null,
+      "entry": "game/script.rpyc",
+      "exe": "DDLC.exe",
+      "folder": "DDLC (vanilla)",
+      "download": null,
+      "sha256": null,
+      "tags": ["ddlc", "horror", "vanilla"],
+      "notes": "Ren'Py 6.99. Нужен движок Ren'Py, не KiriKiri."
+    }
+  ]
+}

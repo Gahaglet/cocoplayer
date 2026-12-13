@@ -1,0 +1,73 @@
+name: engine
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/engine.yml'
+
+concurrency:
+  group: engine-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  framework:
+    name: ShioriKrkr.xcframework (ios arm64)
+    runs-on: macos-26
+    timeout-minutes: 300
+    env:
+      DEVELOPER_DIR: /Applications/Xcode.app/Contents/Developer
+      SHIORI_FFMPEG: ${{ github.workspace }}/_deps/shiori
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          sw_vers
+          xcodebuild -version
+          cmake --version | head -1 || brew install cmake
+          ninja --version || brew install ninja
+
+      - name: Sources
+        run: |
+          mkdir -p _deps
+          git clone --depth 1 https://github.com/OWCramer/KiriKit _deps/KiriKit
+          git clone --depth 1 https://github.com/OWCramer/shiori _deps/shiori
+
+      - name: Cache vendor
+        uses: actions/cache@v4
+        with:
+          path: |
+            _deps/KiriKit/Vendor
+            _deps/shiori/Vendor
+            _deps/shiori/build
+          key: krkr-${{ runner.os }}-${{ hashFiles('_deps/KiriKit/Scripts/krkr2/fetch.sh', '_deps/shiori/Scripts/ffmpeg/build-ios-ffmpeg.sh') }}-v1
+
+      - name: FFmpeg for iOS
+        run: |
+          cd _deps/shiori
+          if [ ! -d Vendor/ShioriFFmpeg.xcframework ]; then
+            Scripts/ffmpeg/fetch-ffmpeg.sh
+            Scripts/ffmpeg/build-ios-ffmpeg.sh
+          else
+            echo "cached"
+          fi
+
+      - name: Fetch krkr2 sources and vcpkg deps
+        run: |
+          cd _deps/KiriKit
+          Scripts/krkr2/fetch.sh arm64-ios
+
+      - name: Build framework (device slice)
+        run: |
+          cd _deps/KiriKit
+          Scripts/krkr2/build-framework.sh device
+
+      - name: Upload framework
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShioriKrkr-xcframework
+          path: _deps/KiriKit/Vendor/ShioriKrkr.xcframework
+          if-no-files-found: error
+          retention-days: 30
