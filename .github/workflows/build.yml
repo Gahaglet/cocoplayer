@@ -134,7 +134,10 @@ jobs:
       - name: Patch CatSystemKit
         # CatSystemKit 0.1.2 has two expressions Xcode 26.6 refuses to type-check
         # ("unable to type-check this expression in reasonable time"): rewritten as loops.
-        run: python3 tools/patch-catsystemkit.py build/SourcePackages/checkouts/CatSystemKit
+        # SwiftPM makes the checkout's files read-only, hence the chmod.
+        run: |
+          chmod -R u+w build/SourcePackages/checkouts/CatSystemKit
+          python3 tools/patch-catsystemkit.py build/SourcePackages/checkouts/CatSystemKit
 
       - name: Build (unsigned)
         run: |

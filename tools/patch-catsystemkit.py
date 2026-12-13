@@ -46,6 +46,10 @@ LEVELS_NEW = """        var out: [Float] = []
 
 
 def patch(path: pathlib.Path, old: str, new: str, label: str) -> None:
+    try:
+        path.chmod(0o644)  # SwiftPM leaves its checkouts read-only.
+    except OSError:
+        pass
     text = path.read_text(encoding="utf-8")
     if new in text:
         print(f"{label}: already patched")
