@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 
 /// A game folder found in Documents/Games, titled from the catalog where it matches.

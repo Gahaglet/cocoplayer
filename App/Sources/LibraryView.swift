@@ -1,5 +1,6 @@
 import SwiftUI
 
+@MainActor
 struct LibraryView: View {
     @StateObject private var model = LibraryModel()
     @State private var playing: GameEntry?

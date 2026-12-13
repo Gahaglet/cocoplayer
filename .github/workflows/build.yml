@@ -123,6 +123,19 @@ jobs:
           xcodegen --version
           xcodegen generate
 
+      - name: Resolve packages
+        run: |
+          set -o pipefail
+          xcodebuild -project Cocoplayer.xcodeproj -scheme Cocoplayer -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            -resolvePackageDependencies 2>&1 | tail -50
+
+      - name: Patch CatSystemKit
+        # CatSystemKit 0.1.2 has two expressions Xcode 26.6 refuses to type-check
+        # ("unable to type-check this expression in reasonable time"): rewritten as loops.
+        run: python3 tools/patch-catsystemkit.py build/SourcePackages/checkouts/CatSystemKit
+
       - name: Build (unsigned)
         run: |
           set -o pipefail
