@@ -63,6 +63,7 @@ enum KrkrRuntime {
         if !FileManager.default.fileExists(atPath: savedata.path) {
             try? FileManager.default.createSymbolicLink(at: savedata, withDestinationURL: saves)
         }
+        installDefaultFont(in: folder)
 
         let context = Unmanaged.passUnretained(controller).toOpaque()
         let status: Int32 = folder.path.withCString { rootPointer in
@@ -101,6 +102,24 @@ enum KrkrRuntime {
             throw Failure(errorDescription: "Игра не запустилась (код \(status)). Подробности в logs/engine.log.")
         }
         return api
+    }
+
+    /// Before the game registers its own faces the engine looks for `default.ttf` in the
+    /// game folder and fails with "could not find any font" when there is none. Put the
+    /// bundled face there, as the desktop engine and Shiori's app expect.
+    private static func installDefaultFont(in folder: URL) {
+        let target = folder.appendingPathComponent("default.ttf")
+        guard !FileManager.default.fileExists(atPath: target.path) else { return }
+        guard let font = Bundle.main.url(forResource: "default", withExtension: "ttf") else {
+            KrkrLog.write("default.ttf: в приложении нет шрифта")
+            return
+        }
+        do {
+            try FileManager.default.copyItem(at: font, to: target)
+            KrkrLog.write("default.ttf: \(font.lastPathComponent) → \(target.path)")
+        } catch {
+            KrkrLog.write("default.ttf: \(error.localizedDescription)")
+        }
     }
 
     /// NEKO WORKs' KAG games load an "emergency" bookmark by themselves when the file is

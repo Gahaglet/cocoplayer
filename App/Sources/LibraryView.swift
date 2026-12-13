@@ -128,7 +128,7 @@ struct HelpView: View {
 
                     Text("Для Nekopara Vol. 1")
                         .font(.headline)
-                    Text("Папка: data.xp3, emote.xp3, voice.xp3, evimage.xp3, patch.xp3, adultsonly.xp3. Русский текст кладётся туда же файлом patch.xp3 из русификатора (с заменой).")
+                    Text("Папка: data.xp3, emote.xp3, voice.xp3, evimage.xp3, patch.xp3, adultsonly.xp3. В репаке ARMENIAC перевод уже внутри patch.xp3 — менять ничего не нужно, голоса остаются японскими.")
                         .foregroundStyle(.secondary)
                         .font(.callout)
 

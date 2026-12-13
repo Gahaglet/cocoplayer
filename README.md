@@ -39,6 +39,10 @@ Ren'Py (DDLC) — из [Shiori](https://github.com/OWCramer/shiori) (MPL-2.0), �
    заменить `patch.xp3` файлом из русификатора.
 4. Вернуться в приложение и нажать «Обновить».
 
+При первом запуске плеер кладёт в папку игры `default.ttf` — без него движок падает с
+«could not find any font». Взят из самой игры (`Gen Jyuu GothicX Medium`, начертание
+NEKOPARA; лицензия Apache 2.0, текст — `App/Resources/LICENSE-Apache-2.0.txt`).
+
 Без компьютера папку можно закинуть через iMazing / Apple Devices (File Sharing) или
 iCloud Drive.
 
