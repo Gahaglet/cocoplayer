@@ -8,14 +8,14 @@
       "subtitle": "La Soleil is now open",
       "engine": "kirikiri",
       "year": 2014,
-      "size_bytes": 1690783614,
+      "size_bytes": 2002660349,
       "entry": "data.xp3",
       "exe": "nekopara_vol1.exe",
       "folder": "NEKOPARA Vol.1",
       "download": null,
       "sha256": null,
       "tags": ["nekopara", "romance", "18+"],
-      "notes": "Пакетная версия: data + evimage + voice + patch + adultsonly. E-mote файлы не нужны, движок рисует спрайты сам."
+      "notes": "Пакетная версия: data, emote, voice, evimage, patch, adultsonly. E-mote-спрайты и архив NEKO WORKs (eliF) движок читает сам."
     },
     {
       "id": "ddlc",

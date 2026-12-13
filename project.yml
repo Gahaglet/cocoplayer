@@ -1,0 +1,71 @@
+name: Cocoplayer
+
+options:
+  bundleIdPrefix: com.gahaglet
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    ENABLE_BITCODE: NO
+
+packages:
+  KiriKit:
+    url: https://github.com/OWCramer/KiriKit
+    revision: c1393f79f669cbe801c71af08ff6e8ed8ab5e72d
+
+targets:
+  Cocoplayer:
+    type: application
+    platform: iOS
+    sources:
+      - path: App/Sources
+      - path: App/Resources
+        buildPhase: resources
+      - path: catalog.json
+        buildPhase: resources
+    dependencies:
+      - package: KiriKit
+        product: KiriKit
+      - framework: Vendor/ShioriKrkr.xcframework
+        embed: true
+        codeSign: false
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Cocoplayer
+        CFBundleShortVersionString: "0.1"
+        CFBundleVersion: "1"
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UIRequiresFullScreen: true
+        UIApplicationSupportsIndirectInputEvents: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gahaglet.cocoplayer
+        PRODUCT_NAME: Cocoplayer
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Manual
+
+schemes:
+  Cocoplayer:
+    build:
+      targets:
+        Cocoplayer: all
+    run:
+      config: Debug
+    archive:
+      config: Release
