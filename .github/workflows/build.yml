@@ -107,17 +107,15 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: ShioriKrkr-xcframework
-          path: Vendor
+          # The artifact holds the xcframework's contents (Info.plist, ios-arm64/...): put
+          # it back together as one .xcframework that project.yml points at.
+          path: Vendor/ShioriKrkr.xcframework
 
-      - name: Place framework
+      - name: Check framework
         run: |
           set -euo pipefail
-          if [ ! -d Vendor/ShioriKrkr.xcframework ]; then
-            found=$(find Vendor -maxdepth 3 -name ShioriKrkr.xcframework -type d | head -1)
-            test -n "$found"
-            mv "$found" Vendor/ShioriKrkr.xcframework
-          fi
-          ls -la Vendor/ShioriKrkr.xcframework
+          test -f Vendor/ShioriKrkr.xcframework/Info.plist
+          test -d Vendor/ShioriKrkr.xcframework/ios-arm64
 
       - name: XcodeGen
         run: |
