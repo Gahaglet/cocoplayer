@@ -28,6 +28,12 @@ jobs:
           xcodebuild -version
           cmake --version | head -1 || brew install cmake
           ninja --version || brew install ninja
+          # macOS ships bison 2.3 in /usr/bin; krkr2's TJS2 grammars need 3.8.2+.
+          brew install bison || true
+          BISON="$(brew --prefix bison)/bin/bison"
+          "$BISON" --version | head -1
+          sudo ln -sf "$BISON" /usr/bin/bison
+          /usr/bin/bison --version | head -1
 
       - name: Sources
         run: |
@@ -61,6 +67,7 @@ jobs:
 
       - name: Build framework (device slice)
         run: |
+          export PATH="$(brew --prefix bison)/bin:$PATH"
           cd _deps/KiriKit
           Scripts/krkr2/build-framework.sh device
 
