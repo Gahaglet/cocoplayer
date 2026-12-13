@@ -63,11 +63,13 @@ jobs:
           cd _deps/KiriKit
           Scripts/krkr2/fetch.sh arm64-ios
 
-      - name: Build framework (device slice)
+      - name: Build framework (device + simulator)
         run: |
           export PATH="$(brew --prefix bison)/bin:$PATH"
           cd _deps/KiriKit
-          Scripts/krkr2/build-framework.sh device
+          # build-framework.sh packs Vendor/ShioriKrkr.xcframework only when two slices are built.
+          Scripts/krkr2/build-framework.sh simulator device
+          ls -la Vendor/ShioriKrkr.xcframework
 
       - name: Upload framework
         uses: actions/upload-artifact@v4
