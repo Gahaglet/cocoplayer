@@ -61,7 +61,8 @@ jobs:
       - name: Fetch krkr2 sources and vcpkg deps
         run: |
           cd _deps/KiriKit
-          Scripts/krkr2/fetch.sh arm64-ios
+          # Both slices: build-framework.sh packs the xcframework only when device and simulator are built.
+          Scripts/krkr2/fetch.sh arm64-ios arm64-ios-simulator
 
       - name: Build framework (device + simulator)
         run: |
