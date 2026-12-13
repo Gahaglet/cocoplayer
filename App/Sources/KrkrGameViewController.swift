@@ -85,9 +85,7 @@ final class KrkrGameViewController: UIViewController {
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        if let scene = view.window?.windowScene {
-            scene.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight))
-        }
+        OrientationLock.set(.landscape, in: view.window?.windowScene)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in self?.startIfNeeded() }
     }
 
@@ -323,6 +321,7 @@ final class KrkrGameViewController: UIViewController {
         displayLink = nil
         releaseSkipLatch()
         api?.pointee.stop()
+        OrientationLock.set(.all, in: view.window?.windowScene)
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
         onExit()
     }

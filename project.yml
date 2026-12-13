@@ -23,15 +23,16 @@ targets:
     platform: iOS
     sources:
       - path: App/Sources
-      - path: App/Resources
-        buildPhase: resources
       - path: catalog.json
         buildPhase: resources
     dependencies:
       - package: KiriKit
+        product: CKiriKit
+      - package: KiriKit
         product: KiriKit
       - framework: Vendor/ShioriKrkr.xcframework
         embed: true
+        link: false
         codeSign: false
     info:
       path: App/Info.plist

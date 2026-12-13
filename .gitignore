@@ -1,5 +1,9 @@
 build/
 _deps/
+Payload/
+Vendor/
+*.ipa
+Cocoplayer.xcodeproj/
 .DS_Store
 *.xcuserstate
 DerivedData/

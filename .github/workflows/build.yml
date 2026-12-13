@@ -69,9 +69,20 @@ jobs:
 
       - name: Build framework (device + simulator)
         run: |
+          # The cached Vendor holds a framework built from the same KiriKit revision (Vendor/
+          # .built-revision): build only when it is missing or was made from another commit.
+          marker=_deps/KiriKit/Vendor/.built-revision
+          if [ -d _deps/KiriKit/Vendor/ShioriKrkr.xcframework ] \
+             && { [ ! -f "$marker" ] || [ "$(cat "$marker")" = "$KIRIKIT_REVISION" ]; }; then
+            echo "$KIRIKIT_REVISION" > "$marker"
+            echo "ShioriKrkr.xcframework: from cache"
+            ls -la _deps/KiriKit/Vendor/ShioriKrkr.xcframework
+            exit 0
+          fi
           export PATH="$(brew --prefix bison)/bin:$PATH"
           cd _deps/KiriKit
           Scripts/krkr2/build-framework.sh simulator device
+          echo "$KIRIKIT_REVISION" > Vendor/.built-revision
           ls -la Vendor/ShioriKrkr.xcframework
 
       - name: Upload framework
@@ -97,6 +108,16 @@ jobs:
         with:
           name: ShioriKrkr-xcframework
           path: Vendor
+
+      - name: Place framework
+        run: |
+          set -euo pipefail
+          if [ ! -d Vendor/ShioriKrkr.xcframework ]; then
+            found=$(find Vendor -maxdepth 3 -name ShioriKrkr.xcframework -type d | head -1)
+            test -n "$found"
+            mv "$found" Vendor/ShioriKrkr.xcframework
+          fi
+          ls -la Vendor/ShioriKrkr.xcframework
 
       - name: XcodeGen
         run: |
